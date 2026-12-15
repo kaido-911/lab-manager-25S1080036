@@ -8,7 +8,14 @@ thiet_bi = [
 
 
 def muon_thiet_bi(ma_tb, ma_sv, so_ngay):
-    pass
+    for tb in thiet_bi:
+        if tb["ma"] == ma_tb:
+            if tb["nguoi_muon"] is not None:
+                return False
+            tb["nguoi_muon"] = ma_sv
+            tb["so_ngay"] = so_ngay
+            return True
+    return False
 
 
 def xem_dang_muon():
@@ -21,3 +28,6 @@ def tra_thiet_bi(ma_tb, so_ngay_giu):
 
 if __name__ == "__main__":
     print("Quản lý thiết bị phòng Lab")
+    print("Mượn TB01 (hợp lệ):", muon_thiet_bi("TB01", "25S1080036", 3))
+    print("Mượn lại TB01 (đang bận):", muon_thiet_bi("TB01", "25S1020001", 2))
+    print("Mượn TB99 (không tồn tại):", muon_thiet_bi("TB99", "25S1080036", 1))
