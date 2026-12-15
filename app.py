@@ -36,3 +36,6 @@ if __name__ == "__main__":
     print("Mượn TB01 (hợp lệ):", muon_thiet_bi("TB01", "25S1080036", 3))
     print("Mượn lại TB01 (đang bận):", muon_thiet_bi("TB01", "25S1020001", 2))
     print("Mượn TB99 (không tồn tại):", muon_thiet_bi("TB99", "25S1080036", 1))
+    print("Mượn TB02 (hợp lệ):", muon_thiet_bi("TB02", "25S1020002", 5))
+    so_luong = xem_dang_muon()
+    print("Số lượng thiết bị đang mượn:", so_luong)
