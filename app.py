@@ -19,7 +19,12 @@ def muon_thiet_bi(ma_tb, ma_sv, so_ngay):
 
 
 def xem_dang_muon():
-    pass
+    dem = 0
+    for tb in thiet_bi:
+        if tb["nguoi_muon"] is not None:
+            print(f"{tb['ma']} - {tb['ten']} | Người mượn: {tb['nguoi_muon']} | Số ngày: {tb['so_ngay']}")
+            dem += 1
+    return dem
 
 
 def tra_thiet_bi(ma_tb, so_ngay_giu):
@@ -31,3 +36,6 @@ if __name__ == "__main__":
     print("Mượn TB01 (hợp lệ):", muon_thiet_bi("TB01", "25S1080036", 3))
     print("Mượn lại TB01 (đang bận):", muon_thiet_bi("TB01", "25S1020001", 2))
     print("Mượn TB99 (không tồn tại):", muon_thiet_bi("TB99", "25S1080036", 1))
+    print("Mượn TB02 (hợp lệ):", muon_thiet_bi("TB02", "25S1020002", 5))
+    so_luong = xem_dang_muon()
+    print("Số lượng thiết bị đang mượn:", so_luong)
